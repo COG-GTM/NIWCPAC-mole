@@ -800,6 +800,13 @@ class Pose(models.Model):
     velocity = ArrayField(
         models.FloatField(), blank=True, null=False, default=list
     )
+
+    class Meta:
+        indexes = [
+            models.Index(fields=["entity", "timestamp"], name="pose_entity_timestamp_idx"),
+            models.Index(fields=["timestamp"], name="pose_timestamp_idx"),
+        ]
+
     def __str__(self):
         return "{}/{} ({})".format(self.entity, self.pose_source, self.timestamp)
 
